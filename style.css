@@ -1,0 +1,967 @@
+/* style.css */
+
+/* ==========================================================================
+   1. VARIABLES & PALETA DE COLORES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --cyan-primary: #18B6C9;
+    --cyan-light: #52d0e0;
+    --navy-deep: #170B3B;
+    --orange-vibrant: #FF7A18;
+    --yellow-gold: #FFC21A;
+    --cream-bg: #FFF8E8;
+    --white: #FFFFFF;
+    --text-dark: #221B38;
+    --text-muted: #5B546E;
+    
+    /* Fonts */
+    --font-heading: 'Fredoka', cursive, sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    
+    /* Shadows & Radius */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --shadow-soft: 0 10px 30px rgba(23, 11, 59, 0.08);
+    --shadow-hover: 0 18px 40px rgba(24, 182, 201, 0.2);
+    --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   2. RESET & STYLES BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--navy-deep);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   3. ANIMACIONES GENERALES & ENTRADAS
+   ========================================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+
+/* Globos flotantes */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(4deg); }
+}
+
+/* Confeti flotante */
+@keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   4. DECORACIONES DE FONDO (CONFETTI & GLOBOS)
+   ========================================================================== */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    opacity: 0.7;
+    animation: confettiFall 10s infinite linear;
+}
+
+.c1 { left: 5%; background: var(--orange-vibrant); animation-duration: 8s; animation-delay: 0s; }
+.c2 { left: 15%; background: var(--cyan-primary); animation-duration: 12s; animation-delay: 2s; width: 8px; height: 16px; }
+.c3 { left: 28%; background: var(--yellow-gold); animation-duration: 9s; animation-delay: 4s; }
+.c4 { left: 42%; background: var(--orange-vibrant); animation-duration: 11s; animation-delay: 1s; }
+.c5 { left: 55%; background: var(--cyan-primary); animation-duration: 7s; animation-delay: 3s; }
+.c6 { left: 68%; background: var(--yellow-gold); animation-duration: 13s; animation-delay: 5s; width: 10px; height: 10px; border-radius: 50%; }
+.c7 { left: 78%; background: var(--orange-vibrant); animation-duration: 9s; animation-delay: 2s; }
+.c8 { left: 88%; background: var(--cyan-primary); animation-duration: 10s; animation-delay: 0s; }
+.c9 { left: 95%; background: var(--yellow-gold); animation-duration: 14s; animation-delay: 3s; }
+
+/* Globos en el Hero */
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 75px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    z-index: 1;
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid currentColor;
+}
+
+.balloon-1 { top: 15%; left: 4%; background: rgba(255, 122, 24, 0.25); color: rgba(255, 122, 24, 0.25); animation-delay: 0s; }
+.balloon-2 { top: 30%; right: 5%; background: rgba(24, 182, 201, 0.25); color: rgba(24, 182, 201, 0.25); animation-delay: 2s; width: 80px; height: 100px; }
+.balloon-3 { bottom: 20%; left: 8%; background: rgba(255, 194, 26, 0.3); color: rgba(255, 194, 26, 0.3); animation-delay: 4s; width: 50px; height: 65px; }
+
+/* ==========================================================================
+   5. COMPONENTES (BOTONES, BADGES, CARDS)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--orange-vibrant);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: #e0650a;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(255, 122, 24, 0.35);
+}
+
+.btn-secondary {
+    background: var(--yellow-gold);
+    color: var(--navy-deep);
+}
+
+.btn-secondary:hover {
+    background: #e6ad0e;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(255, 194, 26, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--cyan-primary);
+    border: 2px solid var(--cyan-primary);
+}
+
+.btn-outline:hover {
+    background: var(--cyan-primary);
+    color: var(--white);
+    transform: translateY(-4px);
+}
+
+.btn-lg {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(24, 182, 201, 0.15);
+    color: var(--navy-deep);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    border: 1px solid rgba(24, 182, 201, 0.3);
+}
+
+.subtitle {
+    display: block;
+    color: var(--orange-vibrant);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px auto;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+    border: 2px solid rgba(24, 182, 201, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(24, 182, 201, 0.25);
+}
+
+/* ==========================================================================
+   6. HEADER & NAVEGACIÓN
+   ========================================================================== */
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 248, 232, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    padding: 15px 0;
+    box-shadow: 0 4px 20px rgba(23, 11, 59, 0.05);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-accent {
+    color: var(--orange-vibrant);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--navy-deep);
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--cyan-primary);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--cyan-primary);
+}
+
+/* ==========================================================================
+   7. HERO SECTION
+   ========================================================================== */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, rgba(24, 182, 201, 0.12) 0%, rgba(255, 248, 232, 0.5) 100%);
+    padding: 60px 0 120px 0;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    margin-bottom: 20px;
+    color: var(--navy-deep);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 520px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    border: 8px solid var(--white);
+    animation: morphBlob 12s ease-in-out infinite;
+}
+
+@keyframes morphBlob {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    34% { border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; }
+    67% { border-radius: 50% 60% 30% 70% / 60% 30% 70% 40%; }
+}
+
+.hero-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.hero-floating-card {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--white);
+    padding: 15px 20px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: floatSlow 4s ease-in-out infinite;
+}
+
+.hero-floating-card i {
+    font-size: 2rem;
+}
+
+.icon-gold { color: var(--yellow-gold); }
+.icon-cyan { color: var(--cyan-primary); }
+.icon-orange { color: var(--orange-vibrant); }
+
+.hero-wave-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+}
+
+/* ==========================================================================
+   8. FEATURES & ATTRACCIONES
+   ========================================================================== */
+.section {
+    padding: 80px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    text-align: center;
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(24, 182, 201, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px auto;
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+}
+
+/* Atracciones */
+.section-attractions {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    margin: 20px 0;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.attraction-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--cream-bg);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.attraction-card:hover {
+    transform: translateY(-8px) scale(1.01);
+}
+
+.attraction-img-container {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.attraction-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.attraction-content {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.attraction-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.attraction-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   9. PAQUETES DE FIESTAS
+   ========================================================================== */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    align-items: center;
+}
+
+.package-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.package-card.featured {
+    border: 3px solid var(--cyan-primary);
+    transform: scale(1.03);
+    background: #ffffff;
+}
+
+.package-card.featured:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--orange-vibrant);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(255, 122, 24, 0.3);
+}
+
+.package-header {
+    border-bottom: 2px dashed rgba(23, 11, 59, 0.1);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.package-header h3 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+}
+
+.package-tag {
+    color: var(--cyan-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.package-features {
+    margin-bottom: 30px;
+}
+
+.package-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.package-features li i {
+    color: var(--cyan-primary);
+    font-size: 1.1rem;
+}
+
+.package-card .btn {
+    width: 100%;
+}
+
+/* ==========================================================================
+   10. GALERÍA DE FOTOS
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 250px;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* ==========================================================================
+   11. BANNER CTA
+   ========================================================================== */
+.cta-box {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, #2a1663 100%);
+    border-radius: var(--radius-lg);
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(23, 11, 59, 0.2);
+}
+
+.cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(24, 182, 201, 0.2);
+}
+
+.cta-content {
+    max-width: 650px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-box h2 {
+    color: var(--white);
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   12. FOOTER CON EFECTO ONDAS DE AGUA ANIMADAS
+   ========================================================================== */
+.footer {
+    position: relative;
+    background: var(--navy-deep);
+    color: var(--white);
+    padding-top: 100px;
+    margin-top: 100px;
+}
+
+/* Ondas SVG animadas */
+.waves-container {
+    position: absolute;
+    top: -120px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+}
+
+.wave1 {
+    fill: rgba(24, 182, 201, 0.3);
+    animation: waveMove 18s linear infinite alternate;
+    z-index: 1;
+}
+
+.wave2 {
+    fill: rgba(82, 208, 224, 0.5);
+    animation: waveMove 12s linear infinite alternate-reverse;
+    z-index: 2;
+}
+
+.wave3 {
+    fill: #18B6C9;
+    animation: waveMove 8s linear infinite alternate;
+    z-index: 3;
+}
+
+.wave4 {
+    fill: var(--navy-deep);
+    animation: waveMove 6s linear infinite alternate-reverse;
+    z-index: 4;
+}
+
+@keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.footer-content {
+    position: relative;
+    z-index: 5;
+    padding-bottom: 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+    max-width: 320px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.social-links a:hover {
+    background: var(--cyan-primary);
+    transform: translateY(-3px) rotate(8deg);
+}
+
+.footer-info h4, .footer-links h4 {
+    color: var(--yellow-gold);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.info-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 12px;
+}
+
+.info-list i {
+    color: var(--cyan-primary);
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-links a:hover {
+    color: var(--cyan-primary);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   13. BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background-color: #25D366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    animation: pulseWhatsapp 2s infinite;
+}
+
+@keyframes pulseWhatsapp {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12);
+    background-color: #20ba5a;
+}
+
+.whatsapp-float .tooltip {
+    position: absolute;
+    right: 75px;
+    background: var(--navy-deep);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: var(--font-heading);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover .tooltip {
+    opacity: 1;
+    right: 80px;
+}
+
+/* ==========================================================================
+   14. RESPONSIVE DESIGN (MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content p {
+        margin: 0 auto 30px auto;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .hero-img-wrapper {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 2.3rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-card.featured {
+        transform: none;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
